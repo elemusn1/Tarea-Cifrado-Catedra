@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tarea de Cifrado</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f4f4; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #333; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Cifrador de Texto</h1>
+    <form action="/cifrar" method="post">
+        <input type="text" name="texto" placeholder="Escribe algo aquí..." required>
+        <button type="submit">Cifrar y Guardar</button>
+    </form>
+
+    <h2>Historial de Intentos</h2>
+    <table>
+        <tr>
+            <th>Token</th>
+            <th>Usuario ID</th>
+            <th>Texto Original</th>
+            <th>Fecha y Hora</th>
+        </tr>
+        {% for registro in historial %}
+        <tr>
+            <td>{{ registro.token }}</td>
+            <td>{{ registro.usuario_id }}</td>
+            <td>{{ registro.texto_original }}</td>
+            <td>{{ registro.fecha_hora }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
